@@ -1,0 +1,134 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+/* Body */
+body{
+    background:#f4f6f9;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* Sidebar */
+.sidebar{
+    width:260px;
+    min-height:100vh;
+    background:#1e293b;
+    position:fixed;
+    left:0;
+    top:0;
+}
+
+.sidebar .brand{
+    font-size:24px;
+    font-weight:bold;
+    color:white;
+    text-align:center;
+    padding:25px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.sidebar .nav-link{
+    color:#cbd5e1;
+    padding:14px 20px;
+    margin:6px 10px;
+    border-radius:10px;
+    transition:all .3s ease;
+}
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: #1e293b;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar .nav-link:hover{
+    background:#2563eb;
+    color:#fff;
+    transform:translateX(8px);
+}
+
+.sidebar .nav-link.active{
+    background:#2563eb;
+    color:#fff;
+}
+
+/* Navbar */
+.navbar{
+    box-shadow:0 3px 12px rgba(0,0,0,.1);
+}
+
+/* Main content */
+.content{
+    padding:30px;
+}
+
+/* Cards */
+.card{
+    border:none;
+    border-radius:16px;
+    transition:all .3s ease;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 18px 35px rgba(0,0,0,.15);
+}
+
+/* Buttons */
+.btn{
+    border-radius:10px;
+}
+
+/* Tables */
+.table{
+    vertical-align:middle;
+}
+
+.table tbody tr{
+    transition:all .25s ease;
+}
+
+.table tbody tr:hover{
+    background:#f8f9fa;
+    transform:scale(1.01);
+}
+
+/* Badges */
+.badge{
+    font-size:.85rem;
+    padding:8px 12px;
+}
+
+/* Form controls */
+.form-control,
+.form-select{
+    border-radius:10px;
+    padding:10px;
+}
+
+.form-control:focus,
+.form-select:focus{
+    box-shadow:0 0 0 .2rem rgba(13,110,253,.25);
+}
+
+/* Alerts */
+.alert{
+    border-radius:12px;
+}
+
+/* Responsive */
+@media (max-width:768px){
+
+    .sidebar{
+        width:100%;
+        position:relative;
+        min-height:auto;
+    }
+
+    .flex-grow-1{
+        margin-left:0 !important;
+    }
+}
