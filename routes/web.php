@@ -14,6 +14,7 @@ use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\ExamController;
 use App\Http\Controllers\ExamResultController;
 use App\Http\Controllers\MarkSheetController;
+use App\Http\Controllers\ResultSummaryController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -201,6 +202,12 @@ Route::post('/exam-results', [ExamResultController::class, 'store'])
 
 Route::post('/mark-sheets', [MarkSheetController::class, 'show'])
     ->name('mark-sheets.show');
+
+
+    Route::get('/results-processing', [ResultSummaryController::class, 'index'])
+    ->name('results.processing');
+    Route::post('/results-processing/process', [ResultSummaryController::class, 'process'])
+    ->name('results.process');
 
 });
 
