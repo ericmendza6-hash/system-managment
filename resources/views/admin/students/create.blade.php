@@ -60,23 +60,26 @@
                     </select>
 
                 </div>
+                <div class="mb-3">
+    <label>Stream</label>
+
+    <select name="stream" class="form-control">
+
+        <option value="">Select Stream</option>
+
+        <option value="Blue">Blue</option>
+        <option value="Red">Red</option>
+        <option value="Green">Green</option>
+        <option value="Yellow">Yellow</option>
+
+    </select>
+
+</div>
 
                 <div class="col-md-6 mb-3">
                     <label>Parent Phone</label>
                     <input type="text" name="parent_phone" class="form-control">
                 </div>
-
-                <div class="col-md-6 mb-3">
-                    <label>Email</label>
-                    <input type="email" name="email" class="form-control">
-                </div>
-
-                <div class="col-md-6 mb-3">
-                    <label>Photo</label>
-                    <input type="file" name="photo" class="form-control">
-                </div>
-
-            </div>
 
             <button class="btn btn-success">
                 Save Student

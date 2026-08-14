@@ -10,18 +10,11 @@ class Exam extends Model
     use HasFactory;
 
     protected $fillable = [
-
-        'assessment_name',
-
-        'term',
-
-        'academic_year',
-
-        'start_date',
-
-        'end_date',
-
-        'status',
-
-    ];
+    'assessment_name',
+    'academic_year',
+    'term',
+    'start_date',
+    'end_date',
+    'status',
+];
 }

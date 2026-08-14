@@ -1,19 +1,15 @@
-@extends('admin.layouts.app')
+@extends('layouts.admin')
 
 @section('content')
 
 <div class="container">
 
-    @if(session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
-    @endif
+    <h3 class="mb-4">Result Processing</h3>
 
-    <div class="card shadow">
+    <div class="card">
 
-        <div class="card-header bg-success text-white">
-            <h4>Process Examination Results</h4>
+        <div class="card-header">
+            Process Examination Results
         </div>
 
         <div class="card-body">
@@ -24,18 +20,17 @@
 
                 <div class="row">
 
-                    <div class="col-md-10">
-
-                        <label>Select Assessment</label>
+                    <div class="col-md-5">
+                        <label>Assessment</label>
 
                         <select name="exam_id" class="form-control" required>
 
-                            <option value="">Choose Assessment</option>
+                            <option value="">Select Assessment</option>
 
                             @foreach($exams as $exam)
 
                                 <option value="{{ $exam->id }}">
-                                    {{ $exam->assessment_name }}
+                                    {{ $exam->name }}
                                 </option>
 
                             @endforeach
@@ -44,9 +39,31 @@
 
                     </div>
 
-                    <div class="col-md-2 d-flex align-items-end">
+                    <div class="col-md-5">
 
-                        <button class="btn btn-success w-100">
+                        <label>Class</label>
+
+                        <select name="class_id" class="form-control" required>
+
+                            <option value="">Select Class</option>
+
+                            @foreach($classes as $class)
+
+                                <option value="{{ $class->id }}">
+                                    {{ $class->name }}
+                                </option>
+
+                            @endforeach
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-2">
+
+                        <label>&nbsp;</label>
+
+                        <button class="btn btn-primary w-100">
 
                             Process
 

@@ -51,8 +51,6 @@
     <p>Parent Phone</p>
     <input type="text" name="parent_phone" value="{{ $student->parent_phone }}" required>
 
-    <p>Email</p>
-    <input type="email" name="email" value="{{ $student->email }}">
 
     <br><br>
 

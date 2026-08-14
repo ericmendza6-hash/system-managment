@@ -2,22 +2,19 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class ExamResult extends Model
 {
-    use HasFactory;
-
     protected $fillable = [
-        'exam_id',
-        'student_id',
-        'class_id',
-        'subject_id',
-        'marks',
-        'remarks',
-        'teacher_id',
-    ];
+    'exam_id',
+    'class_id',
+    'student_id',
+    'subject_id',
+    'teacher_id',
+    'marks',
+    'remarks',
+];
 
     public function exam()
     {
@@ -29,13 +26,13 @@ class ExamResult extends Model
         return $this->belongsTo(Student::class);
     }
 
-    public function schoolClass()
-    {
-        return $this->belongsTo(SchoolClass::class, 'class_id');
-    }
-
     public function subject()
     {
         return $this->belongsTo(Subject::class);
+    }
+
+    public function teacher()
+    {
+        return $this->belongsTo(User::class, 'teacher_id');
     }
 }

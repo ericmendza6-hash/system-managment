@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Exam;
+use App\Models\SchoolClass;
+use App\Models\Student;
 use App\Models\ExamResult;
-use App\Models\ResultSummary;
 use Illuminate\Http\Request;
 
 class ResultSummaryController extends Controller
@@ -12,112 +13,44 @@ class ResultSummaryController extends Controller
     public function index()
     {
         $exams = Exam::all();
+        $classes = SchoolClass::all();
 
-        return view('admin.results.index', compact('exams'));
+        return view('admin.results.index', compact('exams','classes'));
     }
 
-   public function process(Request $request)
-{
-    $examId = $request->exam_id;
+    public function process(Request $request)
+    {
+        $exam = Exam::findOrFail($request->exam_id);
 
-    ResultSummary::where('exam_id', $examId)->delete();
+        $class = SchoolClass::findOrFail($request->class_id);
 
-    $students = ExamResult::where('exam_id', $examId)
-        ->select('student_id')
-        ->distinct()
-        ->get();
+        $students = Student::where('class_id', $class->id)->get();
 
-    foreach ($students as $student) {
+        $results = [];
 
-        $marks = ExamResult::where('exam_id', $examId)
-            ->where('student_id', $student->student_id)
-            ->get();
+        foreach ($students as $student) {
 
-        $total = $marks->sum('marks');
+            $marks = ExamResult::where('exam_id', $exam->id)
+                        ->where('student_id', $student->id)
+                        ->pluck('marks');
 
-        $subjects = $marks->count();
+            $total = $marks->sum();
 
-        $average = $subjects ? round($total / $subjects,2) : 0;
+            $average = $marks->count() > 0
+                        ? round($total / $marks->count(),2)
+                        : 0;
 
-        if($average >=80){
-
-            $grade="A";
-
-        }elseif($average>=75){
-
-            $grade="A-";
-
-        }elseif($average>=70){
-
-            $grade="B+";
-
-        }elseif($average>=65){
-
-            $grade="B";
-
-        }elseif($average>=60){
-
-            $grade="B-";
-
-        }elseif($average>=55){
-
-            $grade="C+";
-
-        }elseif($average>=50){
-
-            $grade="C";
-
-        }elseif($average>=45){
-
-            $grade="C-";
-
-        }elseif($average>=40){
-
-            $grade="D+";
-
-        }elseif($average>=35){
-
-            $grade="D";
-
-        }else{
-
-            $grade="E";
-
+            $results[] = [
+                'student' => $student,
+                'total' => $total,
+                'average' => $average
+            ];
         }
 
-        ResultSummary::create([
-
-            'exam_id'=>$examId,
-
-            'student_id'=>$student->student_id,
-
-            'total'=>$total,
-
-            'average'=>$average,
-
-            'grade'=>$grade,
-
-        ]);
-
+        return view('admin.results.summary', compact(
+            'exam',
+            'class',
+            'results'
+        ));
     }
-
-    $rank = ResultSummary::where('exam_id',$examId)
-            ->orderByDesc('total')
-            ->get();
-
-    $position=1;
-
-    foreach($rank as $student){
-
-        $student->position=$position++;
-
-        $student->save();
-
-    }
-
-    return redirect()
-            ->route('results.processing')
-            ->with('success','Results processed successfully.');
-
-}
 }

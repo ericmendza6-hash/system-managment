@@ -40,7 +40,6 @@ class StudentController extends Controller
             'date_of_birth'  => 'required',
             'class_id'       => 'required',
             'parent_phone'   => 'required',
-            'email'          => 'nullable|email',
         ]);
 
         Student::create([
@@ -52,8 +51,7 @@ class StudentController extends Controller
     'class_id' => $request->class_id,
     'class' => SchoolClass::find($request->class_id)->class_name,
     'parent_phone' => $request->parent_phone,
-    'email' => $request->email,
-    'photo' => $request->photo,
+
 ]);
 
         return redirect()->route('students.index')
@@ -79,7 +77,7 @@ class StudentController extends Controller
             'date_of_birth'  => 'required',
             'class_id'       => 'required',
             'parent_phone'   => 'required',
-            'email'          => 'nullable|email',
+            'stream' => 'required',
         ]);
 
         $student->update([
@@ -90,8 +88,8 @@ class StudentController extends Controller
             'date_of_birth' => $request->date_of_birth,
             'class_id'      => $request->class_id,
             'parent_phone'  => $request->parent_phone,
-            'email'         => $request->email,
-            'photo'         => $request->photo,
+            'stream'=>$request->stream,
+            
         ]);
 
         return redirect()->route('students.index')
@@ -106,4 +104,8 @@ class StudentController extends Controller
         return redirect()->route('students.index')
             ->with('success', 'Student deleted successfully.');
     }
+    public function show(Student $student)
+{
+    return view('admin.students.show', compact('student'));
+}
 }

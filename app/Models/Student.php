@@ -14,9 +14,9 @@ class Student extends Model
         'date_of_birth',
         'class_id',
         'class',
+        'stream',
         'parent_phone',
-        'email',
-        'photo',
+        
     ];
 
     public function schoolClass()

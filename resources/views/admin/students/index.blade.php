@@ -52,8 +52,8 @@
                     <th>Name</th>
                     <th>Gender</th>
                     <th>Class</th>
+                    <th>Stream</th>
                     <th>Phone</th>
-                    <th>Email</th>
                     <th>Action</th>
                 </tr>
 
@@ -103,38 +103,42 @@
 
                 </td>
 
-                <td>{{ $student->class }}</td>
+              <td>{{ $student->schoolClass->class_name ?? '-' }}</td>
+<td>{{ $student->stream }}</td>
+<td>{{ $student->parent_phone }}</td>
+               <td>
 
-                <td>{{ $student->parent_phone }}</td>
+    <a href="{{ route('students.show',$student->id) }}"
+       class="btn btn-info btn-sm">
 
-                <td>{{ $student->email }}</td>
+        <i class="bi bi-eye"></i>
 
-                <td>
+    </a>
 
-                    <a href="{{ route('students.edit',$student->id) }}"
-                       class="btn btn-warning btn-sm">
+    <a href="{{ route('students.edit',$student->id) }}"
+       class="btn btn-warning btn-sm">
 
-                        <i class="bi bi-pencil-square"></i>
+        <i class="bi bi-pencil"></i>
 
-                    </a>
+    </a>
 
-                    <form method="POST"
-                          action="{{ route('students.destroy',$student->id) }}"
-                          class="d-inline">
+    <form action="{{ route('students.destroy',$student->id) }}"
+          method="POST"
+          class="d-inline">
 
-                        @csrf
-                        @method('DELETE')
+        @csrf
+        @method('DELETE')
 
-                        <button class="btn btn-danger btn-sm"
-                            onclick="return confirm('Delete student?')">
+        <button class="btn btn-danger btn-sm"
+                onclick="return confirm('Delete this student?')">
 
-                            <i class="bi bi-trash"></i>
+            <i class="bi bi-trash"></i>
 
-                        </button>
+        </button>
 
-                    </form>
+    </form>
 
-                </td>
+</td>
 
             </tr>
 
@@ -149,6 +153,7 @@
                 </td>
 
             </tr>
+
 
             @endforelse
 

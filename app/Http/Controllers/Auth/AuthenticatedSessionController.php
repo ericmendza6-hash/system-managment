@@ -24,29 +24,36 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
+        // Authenticate the user
         $request->authenticate();
 
+        // Regenerate the session for security
         $request->session()->regenerate();
 
-        $user = Auth()->user();
+        // Get the logged-in user
+        $user = Auth::user();
 
-if ($user->role == 'admin') {
-    return redirect('/admin');
-}
+        // Update last login time if the column exists
+        if ($user) {
+            $user->update([
+                'last_login_at' => now(),
+            ]);
+        }
 
-if ($user->role == 'teacher') {
-    return redirect('/teacher');
-}
+        /*
+        |--------------------------------------------------------------------------
+        | ALL ROLES USE THE SAME DASHBOARD
+        |--------------------------------------------------------------------------
+        |
+        | Admin, Accounts, Teacher, Student, Parent, etc.
+        | will all enter through the same dashboard.
+        |
+        | The permissions system will determine what each
+        | role can see and access.
+        |
+        */
 
-if ($user->role == 'student') {
-    return redirect('/student');
-}
-
-if ($user->role == 'parent') {
-    return redirect('/parent');
-}
-
-return redirect('/dashboard');
+        return redirect('/dashboard');
     }
 
     /**
@@ -56,8 +63,10 @@ return redirect('/dashboard');
     {
         Auth::guard('web')->logout();
 
+        // Invalidate the current session
         $request->session()->invalidate();
 
+        // Generate a new CSRF token
         $request->session()->regenerateToken();
 
         return redirect('/');

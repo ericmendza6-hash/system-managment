@@ -10,8 +10,10 @@ class SchoolClass extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name',
-        'stream',
+        'class_name',
+            'class_teacher',
+            'stream',
+            'capacity' ,
     ];
 
     public function students()
